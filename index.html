@@ -113,6 +113,11 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleBannerTheme()" id="themeToggleBtn" title="Badilisha Rangi ya Bango" class="bg-slate-900 text-amber-300 hover:bg-slate-800 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-amber-400/60 flex items-center gap-1.5 transition shadow-sm">
+                    <i class="fa-solid fa-palette text-amber-400 text-xs"></i>
+                    <span id="themeBtnLabel">Rangi: White & Gold</span>
+                </button>
+
                 <button onclick="regenerateVendorImage()" class="bg-brand-ocean hover:bg-sky-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition duration-200 shadow-md">
                     <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
                     <span id="aiBtnText">Badili Picha ya Mfanyabiashara (AI)</span>
@@ -167,7 +172,7 @@
             </div>
 
             <!-- Banner Main Hero Body -->
-            <div class="relative px-6 sm:px-10 pt-10 pb-12 overflow-hidden bg-gradient-to-b from-sky-50/80 via-white to-amber-50/40">
+            <div id="bannerMainBody" class="relative px-6 sm:px-10 pt-10 pb-12 overflow-hidden bg-gradient-to-b from-sky-50/80 via-white to-amber-50/40 transition-colors duration-500">
                 <!-- Background Glowing Elements -->
                 <div class="absolute top-0 right-0 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute bottom-0 left-0 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"></div>
@@ -181,7 +186,7 @@
                         </span>
                     </div>
 
-                    <h1 class="font-outfit text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-brand-navy mb-2 leading-none">
+                    <h1 id="bannerMainTitle" class="font-outfit text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-brand-navy mb-2 leading-none transition-colors">
                         SMART <span class="gold-gradient-text">JANJA</span>
                     </h1>
 
@@ -261,46 +266,46 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             
                             <!-- Feature 1 -->
-                            <div class="bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
+                            <div class="feature-card bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
                                 <div class="w-10 h-10 rounded-xl bg-sky-100 text-brand-ocean flex items-center justify-center shrink-0 font-bold text-lg border border-sky-200">
                                     <i class="fa-solid fa-chart-pie"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-brand-navy text-sm">Ripoti za Faida Papo Hapo</h3>
-                                    <p class="text-xs text-slate-600">Jua faida halisi ya siku, wiki au mwezi kwa mbofyo mmoja tu.</p>
+                                    <h3 class="font-bold text-brand-navy text-sm feature-title">Ripoti za Faida Papo Hapo</h3>
+                                    <p class="text-xs text-slate-600 feature-desc">Jua faida halisi ya siku, wiki au mwezi kwa mbofyo mmoja tu.</p>
                                 </div>
                             </div>
 
                             <!-- Feature 2 -->
-                            <div class="bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
+                            <div class="feature-card bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
                                 <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-lg border border-amber-200">
                                     <i class="fa-solid fa-boxes-stacked"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-brand-navy text-sm">Usimamizi wa Stoki & Bidhaa</h3>
-                                    <p class="text-xs text-slate-600">Pata taarifa mapema kabla bidhaa hazijaisha dukani kwako.</p>
+                                    <h3 class="font-bold text-brand-navy text-sm feature-title">Usimamizi wa Stoki & Bidhaa</h3>
+                                    <p class="text-xs text-slate-600 feature-desc">Pata taarifa mapema kabla bidhaa hazijaisha dukani kwako.</p>
                                 </div>
                             </div>
 
                             <!-- Feature 3 -->
-                            <div class="bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
+                            <div class="feature-card bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
                                 <div class="w-10 h-10 rounded-xl bg-sky-100 text-brand-ocean flex items-center justify-center shrink-0 font-bold text-lg border border-sky-200">
                                     <i class="fa-solid fa-receipt"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-brand-navy text-sm">Risiti za WhatsApp & Bluetooth</h3>
-                                    <p class="text-xs text-slate-600">Tuma risiti za kidijitali kwa wateja papo hapo simuni mwao.</p>
+                                    <h3 class="font-bold text-brand-navy text-sm feature-title">Risiti za WhatsApp & Bluetooth</h3>
+                                    <p class="text-xs text-slate-600 feature-desc">Tuma risiti za kidijitali kwa wateja papo hapo simuni mwao.</p>
                                 </div>
                             </div>
 
                             <!-- Feature 4 -->
-                            <div class="bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
+                            <div class="feature-card bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
                                 <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0 font-bold text-lg border border-purple-200">
                                     <i class="fa-solid fa-hand-holding-dollar"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-brand-navy text-sm">Kumbukumbu za Madeni</h3>
-                                    <p class="text-xs text-slate-600">Fuatilia wateja wanaodaiwa bila kupoteza orodha za madeni.</p>
+                                    <h3 class="font-bold text-brand-navy text-sm feature-title">Kumbukumbu za Madeni</h3>
+                                    <p class="text-xs text-slate-600 feature-desc">Fuatilia wateja wanaodaiwa bila kupoteza orodha za madeni.</p>
                                 </div>
                             </div>
 
@@ -485,6 +490,81 @@
 
         function generateSpecificVendor(type) {
             generateVendorImage(type);
+        }
+
+        let currentTheme = 'white'; // Default mode: White, Gold & Ocean Blue
+
+        function toggleBannerTheme() {
+            const container = document.getElementById('bannerContainer');
+            const mainBody = document.getElementById('bannerMainBody');
+            const themeLabel = document.getElementById('themeBtnLabel');
+            const bannerTitle = document.getElementById('bannerMainTitle');
+            const featureCards = document.querySelectorAll('.feature-card');
+            const featureTitles = document.querySelectorAll('.feature-title');
+            const featureDescs = document.querySelectorAll('.feature-desc');
+
+            if (currentTheme === 'white') {
+                currentTheme = 'navy';
+                themeLabel.textContent = "Rangi: Executive Navy";
+
+                // Badilisha kwenda Theme 1 (Navy & Dark Executive)
+                container.classList.remove('bg-white', 'text-slate-900', 'border-amber-300');
+                container.classList.add('bg-slate-950', 'text-white', 'border-amber-400');
+
+                mainBody.classList.remove('from-sky-50/80', 'via-white', 'to-amber-50/40');
+                mainBody.classList.add('from-slate-950', 'via-sky-950', 'to-slate-900');
+
+                if (bannerTitle) {
+                    bannerTitle.classList.remove('text-brand-navy');
+                    bannerTitle.classList.add('text-white');
+                }
+
+                featureCards.forEach(card => {
+                    card.classList.remove('bg-white', 'border-sky-100');
+                    card.classList.add('bg-slate-900/90', 'border-sky-800/60');
+                });
+
+                featureTitles.forEach(t => {
+                    t.classList.remove('text-brand-navy');
+                    t.classList.add('text-sky-200');
+                });
+
+                featureDescs.forEach(d => {
+                    d.classList.remove('text-slate-600');
+                    d.classList.add('text-sky-100/80');
+                });
+
+            } else {
+                currentTheme = 'white';
+                themeLabel.textContent = "Rangi: White & Gold";
+
+                // Badilisha kwenda Theme 2 (Nyeupe + Gold + Ocean Blue)
+                container.classList.remove('bg-slate-950', 'text-white', 'border-amber-400');
+                container.classList.add('bg-white', 'text-slate-900', 'border-amber-300');
+
+                mainBody.classList.remove('from-slate-950', 'via-sky-950', 'to-slate-900');
+                mainBody.classList.add('from-sky-50/80', 'via-white', 'to-amber-50/40');
+
+                if (bannerTitle) {
+                    bannerTitle.classList.remove('text-white');
+                    bannerTitle.classList.add('text-brand-navy');
+                }
+
+                featureCards.forEach(card => {
+                    card.classList.remove('bg-slate-900/90', 'border-sky-800/60');
+                    card.classList.add('bg-white', 'border-sky-100');
+                });
+
+                featureTitles.forEach(t => {
+                    t.classList.remove('text-sky-200');
+                    t.classList.add('text-brand-navy');
+                });
+
+                featureDescs.forEach(d => {
+                    d.classList.remove('text-sky-100/80');
+                    d.classList.add('text-slate-600');
+                });
+            }
         }
     </script>
 </body>
