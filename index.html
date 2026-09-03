@@ -21,12 +21,13 @@
                 extend: {
                     colors: {
                         brand: {
-                            green: '#00C853',
-                            darkgreen: '#008E3A',
-                            navy: '#0A192F',
-                            gold: '#FFD700',
-                            accent: '#FF3D00',
-                            cyan: '#00E5FF'
+                            ocean: '#0284C7',     /* Ocean Blue (Blue Bahari) */
+                            deepocean: '#0369A1', /* Deep Ocean Blue */
+                            navy: '#0C2340',      /* Executive Deep Navy */
+                            gold: '#F59E0B',      /* Warm Royal Gold */
+                            golddark: '#D97706',  /* Deep Gold */
+                            goldlight: '#FEF3C7', /* Soft Gold Tint */
+                            cyan: '#06B6D4'       /* Aqua Accent */
                         }
                     },
                     fontFamily: {
@@ -40,8 +41,8 @@
     
     <style>
         @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 25px rgba(0, 200, 83, 0.4); }
-            50% { box-shadow: 0 0 45px rgba(0, 229, 255, 0.7); }
+            0%, 100% { box-shadow: 0 0 25px rgba(2, 132, 199, 0.3); }
+            50% { box-shadow: 0 0 35px rgba(245, 158, 11, 0.5); }
         }
         
         @keyframes float {
@@ -57,20 +58,20 @@
             animation: float 4s infinite ease-in-out;
         }
 
-        .glass-card {
-            background: rgba(10, 25, 47, 0.85);
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(2, 132, 199, 0.2);
         }
 
         .gold-gradient-text {
-            background: linear-gradient(135deg, #FFF5C0 0%, #FFD700 50%, #FFA800 100%);
+            background: linear-gradient(135deg, #B45309 0%, #D97706 40%, #F59E0B 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .cyan-gradient-text {
-            background: linear-gradient(135deg, #E0F7FA 0%, #00E5FF 50%, #00B0FF 100%);
+        .ocean-gradient-text {
+            background: linear-gradient(135deg, #0C2340 0%, #0369A1 50%, #0284C7 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -96,32 +97,32 @@
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen antialiased flex flex-col items-center">
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen antialiased flex flex-col items-center">
 
     <!-- Top Action & Control Panel (Hidden during print) -->
-    <header class="no-print w-full bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md px-4 py-3">
+    <header class="no-print w-full bg-white/90 border-b border-sky-200 sticky top-0 z-50 backdrop-blur-md px-4 py-3 shadow-sm">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-green to-brand-cyan flex items-center justify-center font-outfit font-black text-slate-950 text-xl shadow-lg">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-ocean to-amber-400 flex items-center justify-center font-outfit font-black text-white text-xl shadow-md">
                     SJ
                 </div>
                 <div>
-                    <h1 class="font-outfit font-bold text-lg leading-none text-white">Smart Janja - Visual Studio</h1>
-                    <p class="text-xs text-slate-400">Bango la Maonyesho ya 21 ya Afrika Mashariki (EAC Trade Fair)</p>
+                    <h1 class="font-outfit font-bold text-lg leading-none text-slate-900">Smart Janja - Visual Studio</h1>
+                    <p class="text-xs text-slate-500">Bango la Maonyesho ya 21 ya Afrika Mashariki (EAC Trade Fair)</p>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="regenerateVendorImage()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition duration-200">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <button onclick="regenerateVendorImage()" class="bg-brand-ocean hover:bg-sky-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition duration-200 shadow-md">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
                     <span id="aiBtnText">Badili Picha ya Mfanyabiashara (AI)</span>
                 </button>
 
-                <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg border border-slate-700 flex items-center gap-2 transition">
+                <button onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg border border-slate-300 flex items-center gap-2 transition">
                     <i class="fa-solid fa-print"></i> Print / Download PDF
                 </button>
 
-                <a href="https://tmg2004star.github.io/smartjanja/" target="_blank" class="bg-brand-green hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-lg flex items-center gap-2 transition shadow-md">
+                <a href="https://tmg2004star.github.io/smartjanja/" target="_blank" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-lg flex items-center gap-2 transition shadow-md">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i> Fungua Smart Janja
                 </a>
             </div>
@@ -131,60 +132,60 @@
     <main class="w-full max-w-5xl my-6 px-4 flex flex-col items-center">
         
         <!-- Interactive Banner Mode Info -->
-        <div class="no-print bg-indigo-950/60 border border-indigo-800/80 rounded-2xl p-4 mb-6 w-full text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="no-print bg-sky-900 text-white border border-sky-700 rounded-2xl p-4 mb-6 w-full text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-circle-info text-lg"></i>
                 </div>
                 <div>
-                    <h3 class="font-bold text-slate-200 text-sm">Bango hili tayari limeunganishwa na Mfumo Wako!</h3>
-                    <p class="text-xs text-slate-400">Picha ya Mfanyabiashara inaweza kutengenezwa papo hapo kwa kutumia Gemini AI. Unaweza pia kuiskani QR Code chini kuijaribu.</p>
+                    <h3 class="font-bold text-white text-sm">Bango Limewekwa Kwenye Muonekano wa White, Gold & Blue Bahari!</h3>
+                    <p class="text-xs text-sky-100">Picha ya Mfanyabiashara inaweza kutengenezwa na AI. QR Code chini inaelekeza mfumo wako moja kwa moja.</p>
                 </div>
             </div>
             <div class="flex gap-2">
-                <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                    <i class="fa-solid fa-check-circle mr-1"></i> Ready for Exhibition
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 font-bold border border-amber-300">
+                    <i class="fa-solid fa-check-circle mr-1"></i> Perfect for Exhibition
                 </span>
             </div>
         </div>
 
         <!-- ================================================================= -->
-        <!-- THE ACTUAL BANNER CONTAINER (Designed for Roll-Up / Billboard Display) -->
+        <!-- THE ACTUAL BANNER CONTAINER (White + Ocean Blue + Gold Design) -->
         <!-- ================================================================= -->
-        <div id="bannerContainer" class="printable-banner w-full bg-slate-900 text-white rounded-3xl overflow-hidden border border-slate-800 shadow-2xl relative transition-all">
+        <div id="bannerContainer" class="printable-banner w-full bg-white text-slate-900 rounded-3xl overflow-hidden border-2 border-amber-300 shadow-2xl relative transition-all">
             
-            <!-- Top Exhibition Header Badge -->
-            <div class="bg-gradient-to-r from-amber-500 via-emerald-600 to-cyan-600 px-6 py-3 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+            <!-- Top Exhibition Header Badge (Ocean Blue & Gold Gradient) -->
+            <div class="bg-gradient-to-r from-brand-navy via-brand-deepocean to-amber-500 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 shadow-md text-white">
                 <div class="flex items-center gap-2">
-                    <span class="bg-slate-950/80 text-amber-300 font-extrabold text-xs px-3 py-1 rounded-full border border-amber-400/40 uppercase tracking-widest flex items-center gap-1.5">
-                        <i class="fa-solid fa-award text-amber-400"></i> MAONYESHO YA 21 YA AFRIKA MASHARIKI (EAC TRADE FAIR)
+                    <span class="bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full border border-amber-300 uppercase tracking-widest flex items-center gap-1.5 shadow">
+                        <i class="fa-solid fa-award text-slate-950"></i> MAONYESHO YA 21 YA AFRIKA MASHARIKI (EAC TRADE FAIR)
                     </span>
                 </div>
-                <div class="text-xs font-bold text-slate-950 bg-white/90 px-3 py-0.5 rounded-full flex items-center gap-1.5">
-                    <i class="fa-solid fa-globe"></i> TANZANIA • KENYA • UGANDA • RWANDA • BURUNDI • DRC
+                <div class="text-xs font-bold text-sky-950 bg-white px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-globe text-brand-ocean"></i> TANZANIA • KENYA • UGANDA • RWANDA • BURUNDI • DRC
                 </div>
             </div>
 
             <!-- Banner Main Hero Body -->
-            <div class="relative px-6 sm:px-10 pt-10 pb-12 overflow-hidden bg-slate-950">
+            <div class="relative px-6 sm:px-10 pt-10 pb-12 overflow-hidden bg-gradient-to-b from-sky-50/80 via-white to-amber-50/40">
                 <!-- Background Glowing Elements -->
-                <div class="absolute top-0 right-0 w-96 h-96 bg-brand-green/15 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute top-0 right-0 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"></div>
                 
                 <!-- TOP HEADER LOGO & TAGLINE -->
                 <div class="text-center mb-10 relative z-10">
-                    <div class="inline-flex items-center gap-2 bg-slate-900/90 border border-slate-700/80 px-4 py-2 rounded-full mb-4 shadow-inner">
-                        <i class="fa-solid fa-bolt text-brand-gold"></i>
-                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-300">
+                    <div class="inline-flex items-center gap-2 bg-sky-100/90 border border-sky-300/80 px-4 py-2 rounded-full mb-4 shadow-sm">
+                        <i class="fa-solid fa-bolt text-brand-golddark text-base"></i>
+                        <span class="text-xs sm:text-sm font-bold tracking-wide text-brand-navy">
                             MFUMO NAMBA 1 WA KISASA WA MAUZO NA HESABU
                         </span>
                     </div>
 
-                    <h1 class="font-outfit text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-2 leading-none">
+                    <h1 class="font-outfit text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-brand-navy mb-2 leading-none">
                         SMART <span class="gold-gradient-text">JANJA</span>
                     </h1>
 
-                    <p class="text-lg sm:text-2xl font-bold cyan-gradient-text max-w-2xl mx-auto">
+                    <p class="text-xl sm:text-3xl font-extrabold ocean-gradient-text max-w-2xl mx-auto">
                         "Acha Kuteseka na Daftari au Kikokotoo!"
                     </p>
                 </div>
@@ -194,13 +195,13 @@
                     
                     <!-- LEFT / TOP: Dynamic AI Image of East African Vendor -->
                     <div class="lg:col-span-5 flex flex-col items-center">
-                        <div class="relative w-full max-w-md rounded-2xl overflow-hidden border-2 border-slate-700/80 shadow-2xl group glow-effect bg-slate-900">
+                        <div class="relative w-full max-w-md rounded-2xl overflow-hidden border-2 border-amber-400 shadow-2xl group glow-effect bg-white">
                             
                             <!-- Loading Overlay for Image Generation -->
-                            <div id="imageLoader" class="hidden absolute inset-0 bg-slate-950/90 z-20 flex flex-col items-center justify-center p-6 text-center">
-                                <div class="w-12 h-12 border-4 border-brand-green border-t-transparent rounded-full animate-spin mb-3"></div>
-                                <p class="text-sm font-bold text-emerald-400">AI Inatengeneza Picha Mpya ya Mfanyabiashara...</p>
-                                <p class="text-xs text-slate-400 mt-1">Inaandaa muonekano wa duka la Afrika Mashariki</p>
+                            <div id="imageLoader" class="hidden absolute inset-0 bg-white/95 z-20 flex flex-col items-center justify-center p-6 text-center">
+                                <div class="w-12 h-12 border-4 border-brand-ocean border-t-amber-500 rounded-full animate-spin mb-3"></div>
+                                <p class="text-sm font-bold text-brand-ocean">AI Inatengeneza Picha Mpya ya Mfanyabiashara...</p>
+                                <p class="text-xs text-slate-500 mt-1">Inaandaa muonekano wa duka la Afrika Mashariki</p>
                             </div>
 
                             <!-- Vendor Image -->
@@ -208,112 +209,112 @@
                                  src="https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80" 
                                  alt="Mfanyabiashara wa Smart Janja" 
                                  class="w-full h-80 sm:h-96 object-cover object-center transform group-hover:scale-105 transition duration-500"
-                                 onerror="this.onerror=null; this.src='https://placehold.co/800x900/0a192f/00c853?text=Smart+Janja+Entrepreneur';" />
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x900/0369a1/ffffff?text=Smart+Janja+Entrepreneur';" />
 
                             <!-- Overlay Gradient & Badge -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-90"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-transparent to-transparent"></div>
                             
                             <!-- Live Floating App Metric Card -->
-                            <div class="absolute bottom-3 left-3 right-3 glass-card p-3 rounded-xl border border-slate-700/60 floating">
+                            <div class="absolute bottom-3 left-3 right-3 glass-card-light p-3.5 rounded-xl floating shadow-lg">
                                 <div class="flex items-center justify-between text-xs font-bold">
-                                    <span class="text-slate-300"><i class="fa-solid fa-chart-line text-emerald-400 mr-1"></i> Mauzo ya Leo (Automatic)</span>
-                                    <span class="text-brand-gold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">TZS 1,450,000</span>
+                                    <span class="text-slate-800"><i class="fa-solid fa-chart-line text-brand-ocean mr-1"></i> Mauzo ya Leo (Automatic)</span>
+                                    <span class="text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded border border-amber-300 font-extrabold">TZS 1,450,000</span>
                                 </div>
-                                <div class="w-full bg-slate-800 h-2 rounded-full mt-2 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-full w-4/5"></div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full mt-2 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-brand-ocean to-amber-500 h-full w-4/5"></div>
                                 </div>
                             </div>
 
-                            <div class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-emerald-400 border border-emerald-500/30">
-                                <i class="fa-solid fa-check-double mr-1"></i> Zero Math Errors
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-brand-navy border border-amber-300 shadow">
+                                <i class="fa-solid fa-check-double text-amber-500 mr-1"></i> Zero Math Errors
                             </div>
                         </div>
 
                         <!-- Vendor Type Selector Pills (Quick AI Presets) -->
                         <div class="no-print flex flex-wrap justify-center gap-1.5 mt-3">
-                            <span class="text-[10px] text-slate-400 w-full text-center">Chagua Picha ya Mfanyabiashara:</span>
-                            <button onclick="generateSpecificVendor('Duka la Nguo na Viatu')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700 transition">👗 Duka la Nguo</button>
-                            <button onclick="generateSpecificVendor('Duka la Groceries na Supermarket')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700 transition">🛒 Supermarket</button>
-                            <button onclick="generateSpecificVendor('Mama Lishe / Mgahawa')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700 transition">🍲 Mgahawa</button>
-                            <button onclick="generateSpecificVendor('Hardware na Duka la Dawa')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700 transition">🛠️ Hardware</button>
+                            <span class="text-[10px] text-slate-500 w-full text-center font-medium">Chagua Picha ya Mfanyabiashara:</span>
+                            <button onclick="generateSpecificVendor('Duka la Nguo na Viatu')" class="text-[11px] bg-sky-100 hover:bg-sky-200 text-sky-900 font-semibold px-2.5 py-1 rounded-full border border-sky-300 transition">👗 Duka la Nguo</button>
+                            <button onclick="generateSpecificVendor('Duka la Groceries na Supermarket')" class="text-[11px] bg-sky-100 hover:bg-sky-200 text-sky-900 font-semibold px-2.5 py-1 rounded-full border border-sky-300 transition">🛒 Supermarket</button>
+                            <button onclick="generateSpecificVendor('Mama Lishe / Mgahawa')" class="text-[11px] bg-sky-100 hover:bg-sky-200 text-sky-900 font-semibold px-2.5 py-1 rounded-full border border-sky-300 transition">🍲 Mgahawa</button>
+                            <button onclick="generateSpecificVendor('Hardware na Duka la Dawa')" class="text-[11px] bg-sky-100 hover:bg-sky-200 text-sky-900 font-semibold px-2.5 py-1 rounded-full border border-sky-300 transition">🛠️ Hardware</button>
                         </div>
                     </div>
 
                     <!-- RIGHT / BOTTOM: Key Value Propositions & Features -->
                     <div class="lg:col-span-7 flex flex-col gap-4">
                         
-                        <!-- Headline Benefit Box -->
-                        <div class="bg-slate-900/90 border-2 border-brand-green/40 p-5 rounded-2xl shadow-xl relative overflow-hidden">
-                            <div class="absolute top-0 right-0 w-24 h-24 bg-brand-green/10 rounded-bl-full"></div>
+                        <!-- Headline Benefit Box (Rich Ocean Blue Card with Gold Border) -->
+                        <div class="bg-gradient-to-br from-brand-navy via-brand-deepocean to-slate-900 border-2 border-amber-400 p-6 rounded-2xl shadow-xl relative overflow-hidden text-white">
+                            <div class="absolute top-0 right-0 w-28 h-28 bg-amber-400/10 rounded-bl-full"></div>
                             <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 mb-2">
-                                <span class="bg-brand-green text-slate-950 w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-base shrink-0">
+                                <span class="bg-amber-400 text-slate-950 w-9 h-9 rounded-xl flex items-center justify-center font-black text-lg shrink-0 shadow">
                                     <i class="fa-solid fa-calculator"></i>
                                 </span>
                                 Mfumo Unapiga Mahesabu Yote AUTOMATIC!
                             </h2>
-                            <p class="text-slate-300 text-sm leading-relaxed">
-                                Huna haja ya kukaa usiku kucha na calculator au daftari! **Smart Janja** inarekodi kila mauzo, inakokotoa jumla, faida halisi, na kuandaa ripoti bila wewe kutumia nguvu au kuumiza kichwa.
+                            <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
+                                Huna haja ya kukaa usiku kucha na calculator au daftari! <strong class="text-amber-300">Smart Janja</strong> inarekodi kila mauzo, inakokotoa jumla, faida halisi, na kuandaa ripoti bila wewe kutumia nguvu au kuumiza kichwa.
                             </p>
                         </div>
 
-                        <!-- 4 Core Feature Cards Grid -->
+                        <!-- 4 Core Feature Cards Grid (Clean White Cards) -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             
                             <!-- Feature 1 -->
-                            <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl flex items-start gap-3 hover:border-slate-700 transition">
-                                <div class="w-9 h-9 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 font-bold text-base border border-cyan-500/20">
+                            <div class="bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
+                                <div class="w-10 h-10 rounded-xl bg-sky-100 text-brand-ocean flex items-center justify-center shrink-0 font-bold text-lg border border-sky-200">
                                     <i class="fa-solid fa-chart-pie"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-white text-sm">Ripoti za Faida Papo Hapo</h3>
-                                    <p class="text-xs text-slate-400">Jua faida halisi ya siku, wiki au mwezi kwa mbofyo mmoja tu.</p>
+                                    <h3 class="font-bold text-brand-navy text-sm">Ripoti za Faida Papo Hapo</h3>
+                                    <p class="text-xs text-slate-600">Jua faida halisi ya siku, wiki au mwezi kwa mbofyo mmoja tu.</p>
                                 </div>
                             </div>
 
                             <!-- Feature 2 -->
-                            <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl flex items-start gap-3 hover:border-slate-700 transition">
-                                <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 font-bold text-base border border-amber-500/20">
+                            <div class="bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-lg border border-amber-200">
                                     <i class="fa-solid fa-boxes-stacked"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-white text-sm">Usimamizi wa Stoki & Bidhaa</h3>
-                                    <p class="text-xs text-slate-400">Pata taarifa mapema kabla bidhaa hazijaisha dukani kwako.</p>
+                                    <h3 class="font-bold text-brand-navy text-sm">Usimamizi wa Stoki & Bidhaa</h3>
+                                    <p class="text-xs text-slate-600">Pata taarifa mapema kabla bidhaa hazijaisha dukani kwako.</p>
                                 </div>
                             </div>
 
                             <!-- Feature 3 -->
-                            <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl flex items-start gap-3 hover:border-slate-700 transition">
-                                <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 font-bold text-base border border-emerald-500/20">
+                            <div class="bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
+                                <div class="w-10 h-10 rounded-xl bg-sky-100 text-brand-ocean flex items-center justify-center shrink-0 font-bold text-lg border border-sky-200">
                                     <i class="fa-solid fa-receipt"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-white text-sm">Risiti za WhatsApp & Bluetooth</h3>
-                                    <p class="text-xs text-slate-400">Tuma risiti za kidijitali kwa wateja papo hapo simuni mwao.</p>
+                                    <h3 class="font-bold text-brand-navy text-sm">Risiti za WhatsApp & Bluetooth</h3>
+                                    <p class="text-xs text-slate-600">Tuma risiti za kidijitali kwa wateja papo hapo simuni mwao.</p>
                                 </div>
                             </div>
 
                             <!-- Feature 4 -->
-                            <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl flex items-start gap-3 hover:border-slate-700 transition">
-                                <div class="w-9 h-9 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0 font-bold text-base border border-purple-500/20">
+                            <div class="bg-white border-2 border-sky-100 hover:border-amber-300 p-4 rounded-xl flex items-start gap-3 shadow-sm hover:shadow-md transition">
+                                <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0 font-bold text-lg border border-purple-200">
                                     <i class="fa-solid fa-hand-holding-dollar"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-white text-sm">Kumbukumbu za Madeni</h3>
-                                    <p class="text-xs text-slate-400">Fuatilia wateja wanaodaiwa bila kupoteza orodha za madeni.</p>
+                                    <h3 class="font-bold text-brand-navy text-sm">Kumbukumbu za Madeni</h3>
+                                    <p class="text-xs text-slate-600">Fuatilia wateja wanaodaiwa bila kupoteza orodha za madeni.</p>
                                 </div>
                             </div>
 
                         </div>
 
                         <!-- Target Audience Badges -->
-                        <div class="bg-slate-950 border border-slate-800 p-3 rounded-xl flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Inafaa Kwa:</span>
+                        <div class="bg-amber-50/80 border border-amber-200 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                            <span class="text-xs font-black text-amber-900 uppercase tracking-wider">Inafaa Kwa:</span>
                             <div class="flex flex-wrap gap-1.5">
-                                <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-md">Maduka ya Nguo</span>
-                                <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-md">Hardware</span>
-                                <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-md">Minimarkets</span>
-                                <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-md">Maduka ya Dawa</span>
-                                <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-md">Migahawa & Mama Lishe</span>
+                                <span class="bg-brand-deepocean text-white text-xs px-3 py-1 rounded-md font-medium">Maduka ya Nguo</span>
+                                <span class="bg-brand-deepocean text-white text-xs px-3 py-1 rounded-md font-medium">Hardware</span>
+                                <span class="bg-brand-deepocean text-white text-xs px-3 py-1 rounded-md font-medium">Minimarkets</span>
+                                <span class="bg-brand-deepocean text-white text-xs px-3 py-1 rounded-md font-medium">Maduka ya Dawa</span>
+                                <span class="bg-brand-deepocean text-white text-xs px-3 py-1 rounded-md font-medium">Migahawa & Mama Lishe</span>
                             </div>
                         </div>
 
@@ -323,29 +324,29 @@
                 <!-- ================================================================= -->
                 <!-- HIGH-IMPACT CALL TO ACTION (CTA) SECTION WITH QR CODE & BUTTON -->
                 <!-- ================================================================= -->
-                <div class="mt-10 pt-8 border-t border-slate-800 grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10 bg-gradient-to-r from-slate-900 via-slate-900/90 to-emerald-950/40 p-6 rounded-2xl border-2 border-emerald-500/30">
+                <div class="mt-10 pt-2 grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10 bg-gradient-to-r from-brand-navy via-brand-deepocean to-slate-900 p-6 sm:p-8 rounded-2xl border-2 border-amber-400 shadow-2xl text-white">
                     
                     <!-- Left: QR Code Scanner for Exhibition Attendees -->
-                    <div class="md:col-span-4 flex flex-col items-center justify-center text-center bg-slate-950 p-4 rounded-xl border border-slate-800 shadow-inner">
-                        <div class="bg-white p-2.5 rounded-xl shadow-lg mb-2 relative">
+                    <div class="md:col-span-4 flex flex-col items-center justify-center text-center bg-white p-4 rounded-2xl border-2 border-amber-300 shadow-xl">
+                        <div class="bg-white p-2 rounded-xl shadow mb-2 relative">
                             <div id="qrcode" class="w-32 h-32 flex items-center justify-center"></div>
                         </div>
-                        <p class="text-xs font-bold text-emerald-400 flex items-center gap-1">
-                            <i class="fa-solid fa-qrcode"></i> SKANI HAPA KWA SIMU YAKO
+                        <p class="text-xs font-black text-brand-navy flex items-center gap-1 mt-1">
+                            <i class="fa-solid fa-qrcode text-amber-500"></i> SKANI HAPA KWA SIMU YAKO
                         </p>
-                        <p class="text-[10px] text-slate-400">Jaribu Smart Janja Bure Sasa Hivi!</p>
+                        <p class="text-[10px] font-semibold text-slate-500">Jaribu Smart Janja Bure Sasa Hivi!</p>
                     </div>
 
                     <!-- Right: Large Action Button and Target Link -->
                     <div class="md:col-span-8 flex flex-col justify-center gap-3 text-center md:text-left">
                         <div>
-                            <span class="bg-brand-gold/20 text-brand-gold text-xs font-bold px-3 py-1 rounded-full border border-brand-gold/30 uppercase tracking-wide">
+                            <span class="bg-amber-400 text-slate-950 text-xs font-black px-3.5 py-1 rounded-full border border-amber-300 uppercase tracking-wide inline-block">
                                 🔥 PATA SMART JANJA LEO!
                             </span>
                             <h3 class="text-2xl sm:text-3xl font-black text-white mt-2 leading-tight">
                                 Anza Kutumia Smart Janja Sasa Hivi Bila Malipo!
                             </h3>
-                            <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                            <p class="text-sky-100 text-xs sm:text-sm mt-1">
                                 Bonyeza kitufe hapa chini au tembelea kiungo chetu rasmi kuanza kurahisisha biashara yako leo:
                             </p>
                         </div>
@@ -355,15 +356,15 @@
                             <a href="https://tmg2004star.github.io/smartjanja/" 
                                target="_blank" 
                                rel="noopener noreferrer"
-                               class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-green via-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-base sm:text-lg px-8 py-4 rounded-xl shadow-2xl transition-all transform hover:-translate-y-1 hover:scale-102 group w-full sm:w-auto">
+                               class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black text-base sm:text-xl px-8 py-4 rounded-xl shadow-2xl transition-all transform hover:-translate-y-1 hover:scale-102 group w-full sm:w-auto border border-amber-300">
                                 <span>INGIA SMART JANJA SASA</span>
-                                <i class="fa-solid fa-circle-arrow-right text-xl transition-transform group-hover:translate-x-1"></i>
+                                <i class="fa-solid fa-circle-arrow-right text-2xl transition-transform group-hover:translate-x-1.5"></i>
                             </a>
                         </div>
 
-                        <div class="text-xs text-slate-400 font-mono flex items-center justify-center md:justify-start gap-1.5 pt-1">
-                            <i class="fa-solid fa-link text-brand-cyan"></i>
-                            <span class="text-slate-300 font-semibold">https://tmg2004star.github.io/smartjanja/</span>
+                        <div class="text-xs text-sky-200 font-mono flex items-center justify-center md:justify-start gap-1.5 pt-1">
+                            <i class="fa-solid fa-link text-amber-400"></i>
+                            <span class="text-white font-bold underline">https://tmg2004star.github.io/smartjanja/</span>
                         </div>
                     </div>
 
@@ -372,15 +373,15 @@
             </div>
 
             <!-- Footer Exhibition Strip -->
-            <div class="bg-slate-950 border-t border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+            <div class="bg-brand-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span class="font-bold text-slate-300">Smart Janja System © 2026</span>
-                    <span>• Haki Zote Zimehifadhiwa</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span class="font-bold text-amber-300">Smart Janja System © 2026</span>
+                    <span class="text-sky-200">• Haki Zote Zimehifadhiwa</span>
                 </div>
-                <div class="flex items-center gap-4">
-                    <span><i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i> Mfumo Salama wa Biashara</span>
-                    <span><i class="fa-solid fa-phone text-cyan-400 mr-1"></i> Wasiliana Nasi Bandani</span>
+                <div class="flex items-center gap-4 text-sky-200">
+                    <span><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i> Mfumo Salama wa Biashara</span>
+                    <span><i class="fa-solid fa-phone text-sky-400 mr-1"></i> Wasiliana Nasi Bandani</span>
                 </div>
             </div>
 
@@ -400,7 +401,7 @@
                 text: SMART_JANJA_URL,
                 width: 128,
                 height: 128,
-                colorDark : "#0a192f",
+                colorDark : "#0C2340",
                 colorLight : "#ffffff",
                 correctLevel : QRCode.CorrectLevel.H
             });
@@ -471,7 +472,6 @@
                 }
             } catch (error) {
                 console.error("Error generating vendor image:", error);
-                // Fallback Unsplash image if offline or throttled
                 vendorImg.src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80";
             } finally {
                 loader.classList.add("hidden");
